@@ -1,84 +1,17 @@
-const dialog = document.querySelector("#tool-dialog");
-const cards = [...document.querySelectorAll(".tool-card")];
-const search = document.querySelector("#search");
-const topic = document.querySelector("#topic");
-const extra = document.querySelector("#extra");
-const result = document.querySelector("#result");
-const notice = document.querySelector("#notice");
-let activeTool = "";
-
-const tools = {
-  meta: {title:"Meta Description Helper", category:"SEO", description:"Create a draft description. Review its accuracy and length before using it.", extra:"Optional page details"},
-  title: {title:"SEO Title Ideas", category:"SEO", description:"Create title patterns for your topic and target keyword.", extra:"Audience or angle (optional)"},
-  blog: {title:"Blog Topic Ideas", category:"Writing", description:"Generate article ideas you can research and develop.", extra:"Audience or website niche (optional)"},
-  caption: {title:"Caption Starter", category:"Social", description:"Create a simple social media caption draft.", extra:"Tone or call to action (optional)"},
-  hashtags: {title:"Hashtag Ideas", category:"Social", description:"Suggest relevant hashtag variations. Check relevance before posting.", extra:"Platform (optional)"},
-  summary: {title:"Text Summary", category:"Productivity", description:"This creates a short extractive summary from the text you paste. It is not an AI interpretation.", extra:"Paste text to summarize"},
-  clean: {title:"Paragraph Cleaner", category:"Writing", description:"Clean extra spaces and line breaks in your text.", extra:"Paste your paragraph"},
-  keywords: {title:"Keyword Variation Ideas", category:"SEO", description:"Create seed keyword variations for further research. These are not search-volume or difficulty data.", extra:"Location or audience (optional)"}
+const data={
+meta:{title:"Meta Description Helper",desc:"Create a concise draft from your page topic.",label:"Page topic or content",run:v=>`Discover ${v}. Explore key information, useful tips and important details to help you get started.`},
+titles:{title:"SEO Title Ideas",desc:"Create title suggestions for your page or article.",label:"Main topic or keyword",run:v=>[`${v}: A Complete Beginner's Guide`,`How to Choose ${v}: Tips and Advice`,`${v} Explained: What You Need to Know`,`Top Things to Know About ${v}`,`The Simple Guide to ${v}`].join("\n")},
+topics:{title:"Blog Topic Ideas",desc:"Get article topic starters for your subject.",label:"Your niche or subject",run:v=>[`A beginner's guide to ${v}`,`Common mistakes people make with ${v}`,`How to choose the right ${v}`,`Benefits and drawbacks of ${v}`,`${v}: myths vs facts`,`A practical checklist for ${v}`,`Frequently asked questions about ${v}`].join("\n")},
+caption:{title:"Caption Starter",desc:"Create simple caption drafts for a social post.",label:"Post topic or message",run:v=>[`Big news! ${v}. More updates coming soon. ✨`,`A little progress, one step at a time: ${v}.`,`Sharing something we've been working on — ${v}.`,`New ideas, fresh energy. ${v} 🚀`].join("\n\n")},
+hashtags:{title:"Hashtag Ideas",desc:"Create basic hashtag suggestions. Check relevance before posting.",label:"Post topic",run:v=>{let w=v.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean),j=w.join("");return [...new Set([j,...w,j+"tips",j+"ideas","learn"+j,j+"community"])].map(x=>"#"+x).join("  ")}},
+summary:{title:"Text Summary",desc:"This selects key sentences. It does not use a live AI model.",label:"Text to summarize",run:v=>{let s=v.trim().split(/(?<=[.!?])\s+/).filter(Boolean);return s.length<=2?v.trim():[s[0],s[Math.floor((s.length-1)/2)],s[s.length-1]].join(" ")}},
+cleaner:{title:"Paragraph Cleaner",desc:"Clean extra spaces and line breaks.",label:"Text to clean",run:v=>v.replace(/[ \t]+/g," ").replace(/\n\s*\n\s*\n+/g,"\n\n").split("\n").map(x=>x.trim()).join("\n").trim()},
+keywords:{title:"Keyword Variation Ideas",desc:"Explore related phrase patterns, not verified SEO metrics.",label:"Seed keyword",run:v=>[`best ${v}`,`${v} for beginners`,`affordable ${v}`,`${v} guide`,`types of ${v}`,`${v} features`,`how to choose ${v}`,`${v} tips`,`pros and cons of ${v}`].join("\n")}
 };
-
-document.querySelector("#year").textContent = new Date().getFullYear();
-
-document.querySelectorAll("[data-tool]").forEach(button => {
-  button.addEventListener("click", () => {
-    activeTool = button.dataset.tool;
-    const config = tools[activeTool];
-    document.querySelector("#dialog-label").textContent = config.category;
-    document.querySelector("#dialog-title").textContent = config.title;
-    document.querySelector("#dialog-description").textContent = config.description;
-    document.querySelector("#extra-label").textContent = config.extra;
-    topic.value = "";
-    extra.value = "";
-    result.value = "";
-    notice.textContent = "";
-    dialog.showModal();
-  });
-});
-
-search.addEventListener("input", () => {
-  const q = search.value.trim().toLowerCase();
-  cards.forEach(card => card.hidden = !card.dataset.search.includes(q) && !card.innerText.toLowerCase().includes(q));
-});
-
-function sentenceCase(value) {
-  return value.trim().replace(/\s+/g, " ").replace(/^./, c => c.toUpperCase());
-}
-
-document.querySelector("#generate").addEventListener("click", () => {
-  const t = sentenceCase(topic.value);
-  const x = extra.value.trim().replace(/\s+/g, " ");
-  let output = "";
-  if (activeTool === "summary") {
-    const words = x.split(/(?<=[.!?])\s+/).filter(Boolean);
-    output = words.length ? words.slice(0, Math.max(1, Math.ceil(words.length / 3))).join(" ") : "Please paste some text in the details box.";
-  } else if (activeTool === "clean") {
-    output = x ? x.replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim() : "Please paste a paragraph in the details box.";
-  } else if (!t) {
-    output = "Please enter a topic or main keyword first.";
-  } else if (activeTool === "meta") {
-    output = `${t}: Discover helpful information, practical tips and key things to know about ${t.toLowerCase()}. ${x ? x : "Explore this guide to get started."}`;
-  } else if (activeTool === "title") {
-    output = [`${t}: A Practical Guide for Beginners`, `Everything to Know About ${t}`, `${t}: Tips, Ideas and Key Considerations`, `How to Get Started with ${t}`].join("\n");
-  } else if (activeTool === "blog") {
-    output = [`A beginner's guide to ${t}`, `Common questions about ${t}`, `Mistakes to avoid when learning ${t}`, `A practical checklist for ${t}`, `How to compare options for ${t}`, `What has changed in ${t}?`].join("\n");
-  } else if (activeTool === "caption") {
-    output = `Exploring ${t}! ${x || "Here are a few things worth knowing."} What do you think? Share your thoughts below.`;
-  } else if (activeTool === "hashtags") {
-    const slug = t.toLowerCase().replace(/[^a-z0-9 ]/g, "").trim().replace(/\s+/g, "");
-    output = [`#${slug}`, `#${slug}Tips`, `#Learn${sentenceCase(slug).replace(/\s/g,"")}`, "#HelpfulTips", "#ExploreMore", "#DailyLearning"].join(" ");
-  } else if (activeTool === "keywords") {
-    output = [`${t}`, `best ${t.toLowerCase()}`, `${t.toLowerCase()} for beginners`, `${t.toLowerCase()} tips`, `${t.toLowerCase()} guide`, `how to choose ${t.toLowerCase()}`, `${t.toLowerCase()} benefits`, `${t.toLowerCase()} ideas`, `${t.toLowerCase()} vs alternatives`, `${t.toLowerCase()} ${x}`].join("\n");
-  }
-  result.value = output;
-  notice.textContent = "Draft created. These starter tools use templates and simple text processing, not a live AI model.";
-});
-
-document.querySelector("#clear").addEventListener("click", () => {
-  topic.value = ""; extra.value = ""; result.value = ""; notice.textContent = "";
-});
-document.querySelector("#copy").addEventListener("click", async () => {
-  if (!result.value) { notice.textContent = "There is no result to copy yet."; return; }
-  try { await navigator.clipboard.writeText(result.value); notice.textContent = "Copied to clipboard."; }
-  catch { result.select(); document.execCommand("copy"); notice.textContent = "Copy attempted. If needed, select and copy the text manually."; }
-});
+const modal=document.getElementById("modal"),input=document.getElementById("input"),out=document.getElementById("output"),box=document.getElementById("resultBox");let active=null;
+function openTool(k){active=data[k];document.getElementById("modalTitle").textContent=active.title;document.getElementById("desc").textContent=active.desc;document.getElementById("fieldLabel").textContent=active.label;input.value="";out.textContent="";box.hidden=true;modal.classList.add("open");input.focus()}
+function close(){modal.classList.remove("open")}
+document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>openTool(b.dataset.tool));document.getElementById("close").onclick=close;modal.onclick=e=>{if(e.target===modal)close()};document.onkeydown=e=>{if(e.key==="Escape")close();if(e.key==="/"&&document.activeElement.tagName!=="INPUT"&&document.activeElement.tagName!=="TEXTAREA"){e.preventDefault();document.getElementById("search").focus()}};
+document.getElementById("generate").onclick=()=>{if(!input.value.trim()){input.focus();return}out.textContent=active.run(input.value.trim());box.hidden=false};document.getElementById("clear").onclick=()=>{input.value="";out.textContent="";box.hidden=true};document.getElementById("copy").onclick=async()=>{try{await navigator.clipboard.writeText(out.textContent);document.getElementById("copy").textContent="Copied!"}catch{document.getElementById("copy").textContent="Select and copy"}};
+let filter="All";function apply(){let q=document.getElementById("search").value.toLowerCase().trim(),n=0;document.querySelectorAll("#grid article").forEach(c=>{let show=(filter==="All"||c.dataset.cat===filter)&&(c.dataset.name+" "+c.textContent).toLowerCase().includes(q);c.hidden=!show;if(show)n++});document.getElementById("count").textContent=n;document.getElementById("empty").hidden=n!==0}
+document.getElementById("search").oninput=apply;document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll(".filters button").forEach(x=>x.classList.toggle("selected",x===b));apply()});document.querySelectorAll(".category").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll(".filters button").forEach(x=>x.classList.toggle("selected",x.dataset.filter===filter));apply();document.getElementById("sidebar").classList.remove("open")});document.getElementById("menu").onclick=()=>document.getElementById("sidebar").classList.toggle("open");

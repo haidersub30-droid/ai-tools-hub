@@ -1,100 +1,19 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AI Tools Hub - simple free tools for SEO, writing, and social media.">
-  <title>AI Tools Hub — Free Online Tools</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="#"><span class="brand-mark">✦</span> AI Tools Hub</a>
-    <nav><a href="#tools">Tools</a><a href="#about">About</a></nav>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="eyebrow">SIMPLE TOOLS · FREE TO USE</div>
-      <h1>Make your work<br><span>easier with smart tools.</span></h1>
-      <p>Quick helpers for SEO, writing and social media. No account needed.</p>
-      <a class="primary-link" href="#tools">Explore tools <span>→</span></a>
-      <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
-    </section>
-
-    <section class="tool-section" id="tools">
-      <div class="section-heading">
-        <div><div class="eyebrow">YOUR WORKSPACE</div><h2>Explore free tools</h2></div>
-        <input id="search" type="search" placeholder="Search tools..." aria-label="Search tools">
-      </div>
-
-      <div class="tool-grid">
-        <article class="tool-card" data-search="meta description seo">
-          <div class="tool-icon purple">⌕</div><span class="tag">SEO</span>
-          <h3>Meta Description Helper</h3><p>Turn a topic and keywords into a draft meta description.</p>
-          <button data-tool="meta">Open tool <span>→</span></button>
-        </article>
-        <article class="tool-card" data-search="seo title headline">
-          <div class="tool-icon blue">T</div><span class="tag">SEO</span>
-          <h3>SEO Title Ideas</h3><p>Generate title patterns from your topic and keyword.</p>
-          <button data-tool="title">Open tool <span>→</span></button>
-        </article>
-        <article class="tool-card" data-search="blog ideas writing">
-          <div class="tool-icon orange">✎</div><span class="tag">Writing</span>
-          <h3>Blog Topic Ideas</h3><p>Get useful article angles to develop further.</p>
-          <button data-tool="blog">Open tool <span>→</span></button>
-        </article>
-        <article class="tool-card" data-search="instagram caption social media">
-          <div class="tool-icon pink">◎</div><span class="tag">Social</span>
-          <h3>Caption Starter</h3><p>Create a simple caption draft for a social post.</p>
-          <button data-tool="caption">Open tool <span>→</span></button>
-        </article>
-        <article class="tool-card" data-search="hashtag social media">
-          <div class="tool-icon green">#</div><span class="tag">Social</span>
-          <h3>Hashtag Ideas</h3><p>Suggest related hashtag ideas from a topic.</p>
-          <button data-tool="hashtags">Open tool <span>→</span></button>
-        </article>
-        <article class="tool-card" data-search="text summarizer summary">
-          <div class="tool-icon yellow">≡</div><span class="tag">Productivity</span>
-          <h3>Text Summary</h3><p>Make a short extractive summary from pasted text.</p>
-          <button data-tool="summary">Open tool <span>→</span></button>
-        </article>
-        <article class="tool-card" data-search="paragraph rewrite writing">
-          <div class="tool-icon teal">↻</div><span class="tag">Writing</span>
-          <h3>Paragraph Cleaner</h3><p>Clean spacing and make text easier to read.</p>
-          <button data-tool="clean">Open tool <span>→</span></button>
-        </article>
-        <article class="tool-card" data-search="keyword ideas seo">
-          <div class="tool-icon violet">⌘</div><span class="tag">SEO</span>
-          <h3>Keyword Variation Ideas</h3><p>Build simple keyword variations to research.</p>
-          <button data-tool="keywords">Open tool <span>→</span></button>
-        </article>
-      </div>
-    </section>
-
-    <section class="about" id="about">
-      <div class="eyebrow">ABOUT THIS PROJECT</div>
-      <h2>Useful starting points, made simple.</h2>
-      <p>AI Tools Hub currently provides lightweight text helpers. Some outputs are templates or suggestions, not live AI-generated answers. Always review content before publishing.</p>
-    </section>
-  </main>
-
-  <footer><span>© <span id="year"></span> AI Tools Hub</span><span>Built for useful everyday work.</span></footer>
-
-  <dialog id="tool-dialog">
-    <form method="dialog" class="dialog-top"><span id="dialog-label">Tool</span><button class="close" aria-label="Close">×</button></form>
-    <h2 id="dialog-title">Tool title</h2>
-    <p id="dialog-description" class="dialog-description"></p>
-    <label for="topic">Topic or main keyword</label>
-    <input id="topic" type="text" placeholder="e.g. beginner running shoes">
-    <label for="extra" id="extra-label">Extra details (optional)</label>
-    <textarea id="extra" rows="5" placeholder="Add a short description or paste text..."></textarea>
-    <div class="dialog-actions"><button id="generate" class="primary-button" type="button">Create result</button><button id="clear" class="secondary-button" type="button">Clear</button></div>
-    <label for="result">Your result</label>
-    <textarea id="result" rows="6" readonly placeholder="Your result will appear here..."></textarea>
-    <button id="copy" class="secondary-button copy-button" type="button">Copy result</button>
-    <p class="notice" id="notice" aria-live="polite"></p>
-  </dialog>
-  <script src="script.js"></script>
-</body>
-</html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Simple tools for writing, SEO and productivity."><title>AI Tools Hub | Smart tools, simpler work</title><link rel="stylesheet" href="style.css"></head>
+<body><aside class="sidebar" id="sidebar"><a class="brand" href="#"><i>✦</i> AI Tools <b>Hub</b></a><p class="side-label">WORKSPACE</p><a class="nav active" href="#home">⌂ &nbsp; Overview</a><a class="nav" href="#tools">▦ &nbsp; All tools</a><p class="side-label">CATEGORIES</p><a class="nav category" data-filter="Writing" href="#tools">● &nbsp; AI Writing</a><a class="nav category" data-filter="SEO" href="#tools">● &nbsp; SEO Tools</a><a class="nav category" data-filter="Social" href="#tools">● &nbsp; Social Media</a><a class="nav category" data-filter="Productivity" href="#tools">● &nbsp; Productivity</a><div class="side-bottom"><div class="tip"><b>Keep creating ✧</b><p>Explore simple tools for your everyday work.</p><a href="#tools">Explore tools →</a></div><small>AI TOOLS HUB · BETA</small></div></aside>
+<main id="home"><header><button id="menu">☰</button><span>Workspace　/　<b>Overview</b></span><label>● Free tools</label></header>
+<section class="hero"><div><small class="eyebrow">✦ YOUR CREATIVE WORKSPACE</small><h1>Make your work<br><em>smarter and simpler.</em></h1><p>Useful tools for writing, SEO, social media and everyday productivity — all in one place.</p><a class="primary" href="#tools">Explore all tools　→</a></div><div class="art"><div class="orb"></div><div class="ai">✦<small>AI</small></div><div class="float one">✎ <span><b>Write better</b><small>Ideas into words</small></span></div><div class="float two">⌕ <span><b>Grow smarter</b><small>Tools for your workflow</small></span></div></div></section>
+<section class="stats"><div>▦ <span><b>8</b><small>Helpful starter tools</small></span></div><div>⚡ <span><b>Simple</b><small>Easy to use</small></span></div><div>◎ <span><b>Free</b><small>Open access</small></span></div></section>
+<section id="tools"><div class="section-head"><div><small class="eyebrow">TOOL LIBRARY</small><h2>Find the right tool</h2><p>Choose a tool and get started in seconds.</p></div><small><b id="count">8</b> tools available</small></div><div class="toolbar"><input id="search" type="search" placeholder="⌕  Search tools..."><div class="filters"><button class="selected" data-filter="All">All tools</button><button data-filter="SEO">SEO</button><button data-filter="Writing">Writing</button><button data-filter="Social">Social</button><button data-filter="Productivity">Productivity</button></div></div>
+<div class="grid" id="grid">
+<article data-cat="SEO" data-name="Meta Description Helper"><span class="ico purple">⌕</span><small>SEO</small><h3>Meta Description Helper</h3><p>Create a clear search description from your topic or page content.</p><button data-tool="meta">Open tool →</button></article>
+<article data-cat="SEO" data-name="SEO Title Ideas"><span class="ico blue">T</span><small>SEO</small><h3>SEO Title Ideas</h3><p>Generate title suggestions for your next page or article.</p><button data-tool="titles">Open tool →</button></article>
+<article data-cat="Writing" data-name="Blog Topic Ideas"><span class="ico orange">✎</span><small>Writing</small><h3>Blog Topic Ideas</h3><p>Get a starter list of article topics for your subject.</p><button data-tool="topics">Open tool →</button></article>
+<article data-cat="Social" data-name="Caption Starter"><span class="ico pink">♡</span><small>Social</small><h3>Caption Starter</h3><p>Find caption directions for your next social post.</p><button data-tool="caption">Open tool →</button></article>
+<article data-cat="Social" data-name="Hashtag Ideas"><span class="ico green">#</span><small>Social</small><h3>Hashtag Ideas</h3><p>Build a starter set of hashtags around a topic.</p><button data-tool="hashtags">Open tool →</button></article>
+<article data-cat="Productivity" data-name="Text Summary"><span class="ico blue">≡</span><small>Productivity</small><h3>Text Summary</h3><p>Extract a shorter version of longer text to review quickly.</p><button data-tool="summary">Open tool →</button></article>
+<article data-cat="Writing" data-name="Paragraph Cleaner"><span class="ico orange">✧</span><small>Writing</small><h3>Paragraph Cleaner</h3><p>Clean up spacing and make text easier to read.</p><button data-tool="cleaner">Open tool →</button></article>
+<article data-cat="SEO" data-name="Keyword Variation Ideas"><span class="ico pink">⌘</span><small>SEO</small><h3>Keyword Variation Ideas</h3><p>Explore related phrase ideas based on a seed keyword.</p><button data-tool="keywords">Open tool →</button></article>
+</div><p id="empty" hidden>No tools found. Try another search.</p></section>
+<div class="notice">ⓘ &nbsp; <span><b>About these starter tools:</b> They use templates and basic text processing. They are not connected to a live AI model and do not provide verified keyword volume, difficulty, or SEO metrics.</span></div><footer>© 2026 AI Tools Hub <span>Built to make everyday work simpler.</span></footer></main>
+<div class="backdrop" id="modal"><section class="dialog"><button class="close" id="close">×</button><small class="eyebrow">AI TOOLS HUB</small><h2 id="modalTitle">Tool</h2><p id="desc"></p><label id="fieldLabel" for="input">Your topic</label><textarea id="input" rows="5" placeholder="Type or paste your text..."></textarea><div class="actions"><button class="primary" id="generate">Generate result →</button><button class="secondary" id="clear">Clear</button></div><div class="result" id="resultBox" hidden><div><b>Your result</b><button id="copy">Copy result</button></div><pre id="output"></pre></div><small class="footnote">Review and edit suggestions before publishing.</small></section></div><script src="script.js"></script></body></html>
