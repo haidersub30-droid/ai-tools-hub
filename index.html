@@ -1,85 +1,100 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AI Tools Hub offers free starter tools for writing, SEO, social media, and productivity.">
-  <title>AI Tools Hub — Simple tools for smarter work</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI Tools Hub - simple free tools for SEO, writing, and social media.">
+  <title>AI Tools Hub — Free Online Tools</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app">
-    <aside class="sidebar">
-      <a class="brand" href="#"><span class="brand-mark">✦</span><span>AI Tools <b>Hub</b></span></a>
-      <p class="side-label">WORKSPACE</p>
-      <button class="nav-item active" data-filter="all">▦ <span>All tools</span></button>
-      <button class="nav-item" data-filter="Writing">✎ <span>Writing</span></button>
-      <button class="nav-item" data-filter="SEO">⌕ <span>SEO</span></button>
-      <button class="nav-item" data-filter="Social Media">◎ <span>Social media</span></button>
-      <button class="nav-item" data-filter="Productivity">◇ <span>Productivity</span></button>
-      <div class="sidebar-note"><span class="spark">✦</span><b>Keep creating</b><p>Simple tools to help you get started.</p></div>
-      <p class="side-footer">AI TOOLS HUB · FREE STARTER</p>
-    </aside>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✦</span> AI Tools Hub</a>
+    <nav><a href="#tools">Tools</a><a href="#about">About</a></nav>
+  </header>
 
-    <main class="main">
-      <header class="topbar">
-        <div class="mobile-brand">✦ AI Tools Hub</div>
-        <div class="breadcrumb">Workspace <span>/</span> All tools</div>
-        <span class="free-pill">● Free tools</span>
-      </header>
-
-      <section class="hero">
-        <div class="hero-copy">
-          <span class="eyebrow">YOUR CREATIVE WORKSPACE</span>
-          <h1>Make good work.<br><em>Get more done.</em></h1>
-          <p>Explore simple tools for writing, SEO, social media and everyday tasks — all in one place.</p>
-          <a href="#tools" class="hero-button">Explore tools <span>→</span></a>
-        </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="orb orb-one"></div><div class="orb orb-two"></div>
-          <div class="art-card card-a">✦ <span>Ideas</span><b>Think bigger</b></div>
-          <div class="art-card card-b">✎ <span>Writing</span><b>Find your words</b></div>
-          <div class="art-card card-c">⌕ <span>Discover</span><b>Grow smarter</b></div>
-          <div class="art-star">✳</div>
-        </div>
-      </section>
-
-      <section class="tools-section" id="tools">
-        <div class="section-head">
-          <div><span class="eyebrow">THE TOOLKIT</span><h2>Explore all tools</h2><p>Choose a tool and start creating.</p></div>
-          <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search tools..." aria-label="Search tools"></div>
-        </div>
-        <div class="category-row" id="categoryRow">
-          <button class="chip selected" data-filter="all">All tools <span>13</span></button>
-          <button class="chip" data-filter="Writing">Writing</button>
-          <button class="chip" data-filter="SEO">SEO</button>
-          <button class="chip" data-filter="Social Media">Social media</button>
-          <button class="chip" data-filter="Productivity">Productivity</button>
-        </div>
-        <div class="tool-grid" id="toolGrid"></div>
-        <p class="empty-state" id="emptyState" hidden>No tools found. Try another search.</p>
-      </section>
-
-      <footer class="footer"><span>✦ AI Tools Hub</span><span>Useful tools. Simple workflow.</span></footer>
-    </main>
-  </div>
-
-  <div class="modal-backdrop" id="toolModal" hidden>
-    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="close-button" id="closeModal" aria-label="Close">×</button>
-      <span class="modal-category" id="modalCategory">WRITING</span>
-      <h2 id="modalTitle">Tool name</h2>
-      <p id="modalDescription"></p>
-      <label for="toolInput" id="inputLabel">Enter your text</label>
-      <textarea id="toolInput" rows="6" placeholder="Type or paste your text here..."></textarea>
-      <div class="modal-actions"><button class="run-button" id="runTool">Generate result <span>→</span></button><button class="clear-button" id="clearTool">Clear</button></div>
-      <div class="result-wrap" id="resultWrap" hidden>
-        <div class="result-heading"><b>Your result</b><button id="copyResult">Copy text</button></div>
-        <div class="result" id="toolResult"></div>
-      </div>
-      <p class="tool-notice">Starter version: results use built-in templates and browser text processing. This tool is not connected to a live AI model and does not provide verified SEO metrics.</p>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">SIMPLE TOOLS · FREE TO USE</div>
+      <h1>Make your work<br><span>easier with smart tools.</span></h1>
+      <p>Quick helpers for SEO, writing and social media. No account needed.</p>
+      <a class="primary-link" href="#tools">Explore tools <span>→</span></a>
+      <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
     </section>
-  </div>
+
+    <section class="tool-section" id="tools">
+      <div class="section-heading">
+        <div><div class="eyebrow">YOUR WORKSPACE</div><h2>Explore free tools</h2></div>
+        <input id="search" type="search" placeholder="Search tools..." aria-label="Search tools">
+      </div>
+
+      <div class="tool-grid">
+        <article class="tool-card" data-search="meta description seo">
+          <div class="tool-icon purple">⌕</div><span class="tag">SEO</span>
+          <h3>Meta Description Helper</h3><p>Turn a topic and keywords into a draft meta description.</p>
+          <button data-tool="meta">Open tool <span>→</span></button>
+        </article>
+        <article class="tool-card" data-search="seo title headline">
+          <div class="tool-icon blue">T</div><span class="tag">SEO</span>
+          <h3>SEO Title Ideas</h3><p>Generate title patterns from your topic and keyword.</p>
+          <button data-tool="title">Open tool <span>→</span></button>
+        </article>
+        <article class="tool-card" data-search="blog ideas writing">
+          <div class="tool-icon orange">✎</div><span class="tag">Writing</span>
+          <h3>Blog Topic Ideas</h3><p>Get useful article angles to develop further.</p>
+          <button data-tool="blog">Open tool <span>→</span></button>
+        </article>
+        <article class="tool-card" data-search="instagram caption social media">
+          <div class="tool-icon pink">◎</div><span class="tag">Social</span>
+          <h3>Caption Starter</h3><p>Create a simple caption draft for a social post.</p>
+          <button data-tool="caption">Open tool <span>→</span></button>
+        </article>
+        <article class="tool-card" data-search="hashtag social media">
+          <div class="tool-icon green">#</div><span class="tag">Social</span>
+          <h3>Hashtag Ideas</h3><p>Suggest related hashtag ideas from a topic.</p>
+          <button data-tool="hashtags">Open tool <span>→</span></button>
+        </article>
+        <article class="tool-card" data-search="text summarizer summary">
+          <div class="tool-icon yellow">≡</div><span class="tag">Productivity</span>
+          <h3>Text Summary</h3><p>Make a short extractive summary from pasted text.</p>
+          <button data-tool="summary">Open tool <span>→</span></button>
+        </article>
+        <article class="tool-card" data-search="paragraph rewrite writing">
+          <div class="tool-icon teal">↻</div><span class="tag">Writing</span>
+          <h3>Paragraph Cleaner</h3><p>Clean spacing and make text easier to read.</p>
+          <button data-tool="clean">Open tool <span>→</span></button>
+        </article>
+        <article class="tool-card" data-search="keyword ideas seo">
+          <div class="tool-icon violet">⌘</div><span class="tag">SEO</span>
+          <h3>Keyword Variation Ideas</h3><p>Build simple keyword variations to research.</p>
+          <button data-tool="keywords">Open tool <span>→</span></button>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="eyebrow">ABOUT THIS PROJECT</div>
+      <h2>Useful starting points, made simple.</h2>
+      <p>AI Tools Hub currently provides lightweight text helpers. Some outputs are templates or suggestions, not live AI-generated answers. Always review content before publishing.</p>
+    </section>
+  </main>
+
+  <footer><span>© <span id="year"></span> AI Tools Hub</span><span>Built for useful everyday work.</span></footer>
+
+  <dialog id="tool-dialog">
+    <form method="dialog" class="dialog-top"><span id="dialog-label">Tool</span><button class="close" aria-label="Close">×</button></form>
+    <h2 id="dialog-title">Tool title</h2>
+    <p id="dialog-description" class="dialog-description"></p>
+    <label for="topic">Topic or main keyword</label>
+    <input id="topic" type="text" placeholder="e.g. beginner running shoes">
+    <label for="extra" id="extra-label">Extra details (optional)</label>
+    <textarea id="extra" rows="5" placeholder="Add a short description or paste text..."></textarea>
+    <div class="dialog-actions"><button id="generate" class="primary-button" type="button">Create result</button><button id="clear" class="secondary-button" type="button">Clear</button></div>
+    <label for="result">Your result</label>
+    <textarea id="result" rows="6" readonly placeholder="Your result will appear here..."></textarea>
+    <button id="copy" class="secondary-button copy-button" type="button">Copy result</button>
+    <p class="notice" id="notice" aria-live="polite"></p>
+  </dialog>
   <script src="script.js"></script>
 </body>
 </html>
